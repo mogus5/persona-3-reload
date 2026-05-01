@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stylish Game Menu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="background"></div>
+
+  <!-- GIF Overlay (invisible but looping) -->
+  <div class="gif-overlay"></div>
+
+  <!-- Glass Menu Panel -->
+  <div class="menu-panel">
+    <div class="selector"></div>
+
+    <nav class="menu">
+      <button class="active">ITEM</button>
+      <button>EQUIP</button>
+      <button>PERSONA</button>
+      <button>STATS</button>
+      <button>QUEST</button>
+      <button>SYSTEM</button>
+    </nav>
+  </div>
+
+  <!-- Sounds -->
+  <audio id="hoverSound" src="sounds/hover.wav"></audio>
+  <audio id="confirmSound" src="sounds/confirm.wav"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

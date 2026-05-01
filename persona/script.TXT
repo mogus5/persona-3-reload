@@ -1,0 +1,50 @@
+const buttons = document.querySelectorAll(".menu button");
+const selector = document.querySelector(".selector");
+const hoverSound = document.getElementById("hoverSound");
+const confirmSound = document.getElementById("confirmSound");
+
+let index = 0;
+
+function updateSelector() {
+  const active = buttons[index];
+  const rect = active.getBoundingClientRect();
+  const parent = active.parentElement.getBoundingClientRect();
+
+  selector.style.left = (rect.left - parent.left - 12) + "px";
+  selector.style.width = (rect.width + 24) + "px";
+
+  buttons.forEach(b => b.classList.remove("active"));
+  active.classList.add("active");
+
+  hoverSound.currentTime = 0;
+  hoverSound.play().catch(() => {});
+}
+
+// Keyboard / controller support
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") {
+    index = (index + 1) % buttons.length;
+    updateSelector();
+  }
+  if (e.key === "ArrowLeft") {
+    index = (index - 1 + buttons.length) % buttons.length;
+    updateSelector();
+  }
+  if (e.key === "Enter" || e.key.toLowerCase() === "a") {
+    confirmSound.currentTime = 0;
+    confirmSound.play().catch(() => {});
+    alert(`Selected: ${buttons[index].textContent}`);
+  }
+});
+
+// Mouse support
+buttons.forEach((btn, i) => {
+  btn.addEventListener("mouseenter", () => {
+    index = i;
+    updateSelector();
+  });
+});
+
+// Init
+window.addEventListener("load", updateSelector);
+window.addEventListener("resize", updateSelector);
